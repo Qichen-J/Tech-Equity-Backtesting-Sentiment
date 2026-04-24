@@ -31,7 +31,9 @@ import torch
 # =========================
 TICKER = "NVDA"
 
-NEWSAPI_KEY = os.getenv("NEWSAPI_KEY", "564385c074c84e08a9d0d1821a935c7d")
+NEWSAPI_KEY = os.getenv("NEWSAPI_KEY")
+if not NEWSAPI_KEY:
+    raise ValueError("Please set NEWSAPI_KEY as an environment variable.")
 NEWS_QUERY = "NVIDIA"  # tune if you want
 LANGUAGE = "en"
 SORT_BY = "publishedAt"
